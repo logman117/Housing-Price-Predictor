@@ -1,0 +1,148 @@
+# Housing Price Predictor
+
+Regression with XGBoost GPU acceleration and SHAP interpretability for predicting housing prices.
+
+---
+
+## Development Philosophy
+
+### Test-Driven Development (TDD)
+- Tests written FIRST in `tests/` directory
+- RED -> GREEN -> REFACTOR cycle
+- Minimum 80% code coverage
+
+### Bayesian Hyperparameter Optimization
+- Optuna for XGBoost/LightGBM tuning
+- Learning rate, tree depth, regularization
+- Early stopping optimization
+
+### Hardware Optimization
+- **GPU**: RTX 5080 - XGBoost/LightGBM GPU training (15x speedup)
+- **CPU**: Intel Core Ultra 9 285K - SHAP computation, `n_jobs=-1`
+
+---
+
+## Project Overview
+
+Predicting continuous values (house prices) with:
+- Advanced feature selection
+- Ensemble methods (XGBoost, LightGBM, Stacking)
+- SHAP values for model interpretability
+
+### Dataset
+- Ames Housing Dataset (preferred over Boston for ethical reasons)
+- 79 explanatory variables
+- Target: SalePrice
+
+---
+
+## Hardware Optimization
+
+### GPU Optimization (RTX 5080)
+
+```python
+import xgboost as xgb
+import lightgbm as lgb
+
+# XGBoost with GPU
+xgb_model = xgb.XGBRegressor(
+    tree_method='gpu_hist',
+    predictor='gpu_predictor',
+    gpu_id=0,
+    n_estimators=2000,
+    early_stopping_rounds=50
+)
+
+# LightGBM with GPU
+lgb_model = lgb.LGBMRegressor(
+    device='gpu',
+    gpu_platform_id=0,
+    gpu_device_id=0,
+    n_estimators=2000
+)
+
+# SHAP with GPU (if using TreeExplainer)
+import shap
+explainer = shap.TreeExplainer(xgb_model)
+shap_values = explainer.shap_values(X_test)  # Uses GPU internally
+```
+
+### CPU Optimization (Ultra 9 285K)
+
+```python
+# Parallel SHAP computation for large datasets
+shap_values = explainer.shap_values(X_test, check_additivity=False)
+
+# Parallel feature importance
+from sklearn.inspection import permutation_importance
+result = permutation_importance(model, X_test, y_test, n_jobs=-1, n_repeats=10)
+```
+
+---
+
+## Project Structure
+
+```
+04_housing_price_predictor/
+|-- tests/
+|   |-- test_data_loading.py
+|   |-- test_preprocessing.py
+|   |-- test_model.py
+|   +-- test_interpretability.py
+|-- src/
+|   |-- data_loader.py
+|   |-- preprocessing.py
+|   |-- model.py
+|   +-- interpretability.py
+|-- data/
+|   +-- housing.csv
+|-- results/
+|   |-- shap_summary.png
+|   |-- feature_importance.png
+|   |-- prediction_vs_actual.png
+|   +-- optimization_history.png
+|-- README.md
+|-- requirements.txt
++-- main.py
+```
+
+---
+
+## Getting Started
+
+```bash
+cd 04_housing_price_predictor
+pip install -r requirements.txt
+
+# Run tests first (TDD!)
+pytest tests/ -v
+
+# Run the project
+python main.py
+```
+
+---
+
+## Expected Results
+
+| Metric | Target |
+|--------|--------|
+| RMSE | < $25,000 |
+| R-squared | > 0.90 |
+| MAE | < $15,000 |
+| Test coverage | > 80% |
+
+---
+
+## Skills Demonstrated
+
+- Regression modeling
+- XGBoost/LightGBM with GPU
+- SHAP interpretability
+- Feature engineering
+- Ensemble methods
+- Bayesian optimization
+
+---
+
+## Status: NOT STARTED
