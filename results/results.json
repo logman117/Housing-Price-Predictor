@@ -1,0 +1,46 @@
+{
+  "validation_metrics": {
+    "rmse": 24830.169420459646,
+    "mae": 14744.914940691853,
+    "r2": 0.9196204572276169,
+    "mape": 8.628448356863137
+  },
+  "cv_metrics": {
+    "rmse_mean": 0.12621539398612994,
+    "rmse_std": 0.01828584647610449,
+    "is_stable": true
+  },
+  "overfitting_check": {
+    "train_rmse": 16500.190036237105,
+    "val_rmse": 24830.169420459646,
+    "gap": 0.5048414209732464,
+    "is_overfit": true
+  },
+  "best_params": {
+    "n_estimators": 807,
+    "learning_rate": 0.012622031644168552,
+    "max_depth": 5,
+    "subsample": 0.502895920952591,
+    "colsample_bytree": 0.5377061607381814,
+    "min_child_weight": 10,
+    "reg_alpha": 0.0014965910111441995,
+    "reg_lambda": 4.3353249188772715e-05
+  },
+  "top_features": [
+    "TotalLivingArea",
+    "OverallQual",
+    "GrLivArea",
+    "QualityScore",
+    "TotalBathrooms",
+    "LotArea",
+    "YearBuilt",
+    "KitchenQual",
+    "BsmtFinSF1",
+    "GarageCars"
+  ],
+  "targets_met": {
+    "rmse_under_25k": true,
+    "r2_over_090": true,
+    "mae_under_15k": true
+  }
+}
