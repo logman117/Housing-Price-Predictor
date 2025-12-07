@@ -145,4 +145,39 @@ python main.py
 
 ---
 
+## Overfitting Prevention
+
+### Required Tests
+- Train/test RMSE gap < 15%
+- Cross-validation variance < 10%
+- Learning curve convergence analysis
+- SHAP value consistency across folds
+
+### Key Checks
+```python
+# Train/test gap check for regression
+train_rmse = np.sqrt(mean_squared_error(y_train, model.predict(X_train)))
+test_rmse = np.sqrt(mean_squared_error(y_test, model.predict(X_test)))
+gap = (test_rmse - train_rmse) / train_rmse
+assert gap < 0.15, f"Overfitting: train_rmse=${train_rmse:,.0f}, test_rmse=${test_rmse:,.0f}"
+
+# CV stability check
+cv_scores = cross_val_score(model, X, y, cv=5, scoring='neg_root_mean_squared_error')
+assert cv_scores.std() < 5000, f"High variance: std=${cv_scores.std():,.0f}"
+
+# XGBoost/LightGBM early stopping
+model = xgb.XGBRegressor(
+    n_estimators=2000,
+    early_stopping_rounds=50,
+    tree_method='gpu_hist'
+)
+```
+
+### Why SHAP Helps Detect Overfitting
+- Unstable feature importances across folds = overfitting
+- Extremely high importance on one feature = potential leakage
+- SHAP values should be consistent between train and test
+
+---
+
 ## Status: NOT STARTED
