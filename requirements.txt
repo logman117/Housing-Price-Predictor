@@ -1,0 +1,26 @@
+# Core
+numpy
+pandas
+scikit-learn
+scipy
+
+# Gradient Boosting
+xgboost
+lightgbm
+
+# Hyperparameter Optimization
+optuna
+
+# Interpretability
+shap
+
+# Visualization
+matplotlib
+seaborn
+
+# Serialization
+joblib
+
+# Testing
+pytest
+pytest-cov

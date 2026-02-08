@@ -17,7 +17,7 @@ Regression with XGBoost GPU acceleration and SHAP interpretability for predictin
 - Early stopping optimization
 
 ### Hardware Optimization
-- **GPU**: RTX 5080 - XGBoost/LightGBM GPU training (15x speedup)
+- **GPU**: RTX 5090 FE - XGBoost/LightGBM GPU training (15x speedup)
 - **CPU**: Intel Core Ultra 9 285K - SHAP computation, `n_jobs=-1`
 
 ---
@@ -38,7 +38,7 @@ Predicting continuous values (house prices) with:
 
 ## Hardware Optimization
 
-### GPU Optimization (RTX 5080)
+### GPU Optimization (RTX 5090 FE)
 
 ```python
 import xgboost as xgb
@@ -83,24 +83,31 @@ result = permutation_importance(model, X_test, y_test, n_jobs=-1, n_repeats=10)
 ## Project Structure
 
 ```
-04_housing_price_predictor/
+housing_price_predictor/
 |-- tests/
+|   |-- __init__.py
 |   |-- test_data_loading.py
 |   |-- test_preprocessing.py
 |   |-- test_model.py
+|   |-- test_evaluation.py
+|   |-- test_optimization.py
 |   +-- test_interpretability.py
 |-- src/
+|   |-- __init__.py
 |   |-- data_loader.py
 |   |-- preprocessing.py
 |   |-- model.py
+|   |-- evaluation.py
+|   |-- optimization.py
 |   +-- interpretability.py
 |-- data/
-|   +-- housing.csv
-|-- results/
-|   |-- shap_summary.png
-|   |-- feature_importance.png
-|   |-- prediction_vs_actual.png
-|   +-- optimization_history.png
+|   |-- train.csv
+|   |-- test.csv
+|   |-- sample_submission.csv
+|   +-- data_description.txt
+|-- results/                    (gitignored)
+|-- .gitignore
+|-- LICENSE
 |-- README.md
 |-- requirements.txt
 +-- main.py
@@ -111,7 +118,7 @@ result = permutation_importance(model, X_test, y_test, n_jobs=-1, n_repeats=10)
 ## Getting Started
 
 ```bash
-cd 04_housing_price_predictor
+cd housing_price_predictor
 pip install -r requirements.txt
 
 # Run tests first (TDD!)
@@ -182,3 +189,6 @@ model = xgb.XGBRegressor(
 
 ## Status: COMPLETE
 - 141 tests passing
+
+## Author
+Logan - AI/ML Engineer
